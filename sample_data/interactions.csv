@@ -1,0 +1,4 @@
+source_employee_id,target_employee_id,channel,timestamp,weight,after_hours
+E001,E005,meet,2026-04-27T10:00:00,4,false
+E002,E004,chat,2026-04-27T21:30:00,1,true
+E005,E001,calendar,2026-04-27T12:00:00,3,false

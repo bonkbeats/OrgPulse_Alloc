@@ -1,0 +1,4 @@
+task_id,title,description,required_skills,estimated_hours,priority,deadline_days
+T001,Build Flutter dashboard,Create web UI for org health graph,"Flutter,Dart,Firebase",14,high,3
+T002,Create BigQuery pipeline,Load employee metrics into warehouse,"Python,BigQuery,ETL",10,medium,5
+T003,Build allocation model,Match tasks to employees using AI scores,"Python,ML,Optimization",16,high,4

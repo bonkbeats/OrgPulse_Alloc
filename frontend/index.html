@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrgPulse Allocator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OrgPulse Allocator</p>
+          <h1>Resource Allocation Console</h1>
+        </div>
+        <div class="status-pill" id="apiStatus">Checking API</div>
+      </header>
+
+      <nav class="action-bar" aria-label="Main actions">
+        <button class="nav-button active" data-view="recommendView" type="button">
+          <span class="icon">+</span>
+          New task recommendation
+        </button>
+        <button class="nav-button" data-view="manualEmployeeView" type="button">
+          <span class="icon">+</span>
+          Enter employee details
+        </button>
+        <button class="nav-button" data-view="resumeUploadView" type="button">
+          <span class="icon">^</span>
+          Upload resume
+        </button>
+        <button class="nav-button" data-view="employeesView" type="button">
+          <span class="icon">#</span>
+          Employee list
+        </button>
+      </nav>
+
+      <main>
+        <section class="view active" id="recommendView" aria-labelledby="recommendTitle">
+          <div class="section-heading">
+            <div>
+              <h2 id="recommendTitle">Task recommendation</h2>
+              <p>Enter the task requirements, then click a candidate row to assign the saved task.</p>
+            </div>
+            <button class="secondary-button" id="refreshContextButton" type="button">Refresh context</button>
+          </div>
+
+          <div class="work-area two-column">
+            <form class="panel form-grid" id="recommendForm">
+              <label>
+                Task title
+                <input name="title" value="Build burnout-safe allocation screen" required />
+              </label>
+              <label>
+                Estimated hours
+                <input name="estimated_hours" type="number" min="1" step="1" value="10" required />
+              </label>
+              <label class="full-span">
+                Description
+                <textarea name="description" rows="4" required>Create a Flutter dashboard view backed by Cloud Run and BigQuery</textarea>
+              </label>
+              <label>
+                Required skills
+                <input name="required_skills" value="Flutter, BigQuery, GCP" required />
+              </label>
+              <label>
+                Deadline in days
+                <input name="deadline_days" type="number" min="0" step="1" value="3" required />
+              </label>
+              <label>
+                Priority
+                <select name="priority">
+                  <option value="critical">Critical</option>
+                  <option value="high" selected>High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+              <label>
+                Urgency
+                <select name="urgency">
+                  <option value="immediate">Immediate</option>
+                  <option value="urgent" selected>Urgent</option>
+                  <option value="normal">Normal</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+              <label>
+                Status
+                <select name="status">
+                  <option value="open" selected>Open</option>
+                  <option value="assigned">Assigned</option>
+                  <option value="in_progress">In progress</option>
+                  <option value="blocked">Blocked</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </label>
+              <label>
+                Candidate count
+                <input name="top_n" type="number" min="1" max="20" value="5" />
+              </label>
+              <label class="checkbox-row full-span">
+                <input name="save_task" type="checkbox" checked />
+                Save the task before recommendation
+              </label>
+              <button class="primary-button full-span" type="submit">Get recommendation</button>
+            </form>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Coverage recommendation</h3>
+                  <p id="recommendationHint">No task has been scored yet.</p>
+                </div>
+                <span class="metric" id="currentTaskId">No task</span>
+              </div>
+              <div class="team-card" id="teamRecommendation"></div>
+              <h3 class="subhead">Individual candidates</h3>
+              <div class="candidate-list" id="candidateList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="manualEmployeeView" aria-labelledby="manualEmployeeTitle">
+          <div class="section-heading">
+            <div>
+              <h2 id="manualEmployeeTitle">Enter employee details</h2>
+              <p>Add a person manually. Existing employee IDs update the same person.</p>
+            </div>
+          </div>
+
+          <form class="panel form-grid wide-form" id="employeeForm">
+            <label>
+              Employee ID
+              <input name="employee_id" placeholder="Optional, e.g. E006" />
+            </label>
+            <label>
+              Name
+              <input name="name" required />
+            </label>
+            <label>
+              Role
+              <input name="role" required />
+            </label>
+            <label>
+              Team
+              <input name="team" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" />
+            </label>
+            <label>
+              Manager ID
+              <input name="manager_id" />
+            </label>
+            <label>
+              Weekly capacity
+              <input name="weekly_capacity_hours" type="number" min="1" value="40" />
+            </label>
+            <label>
+              Current assigned hours
+              <input name="current_assigned_hours" type="number" min="0" value="0" />
+            </label>
+            <label>
+              Seniority
+              <input name="seniority" placeholder="junior, mid, senior" />
+            </label>
+            <label>
+              Experience years
+              <input name="experience_years" type="number" min="0" />
+            </label>
+            <label class="full-span">
+              Skills
+              <input name="skills" placeholder="Python, BigQuery, Flutter" />
+            </label>
+            <label class="full-span">
+              Domains
+              <input name="domains" placeholder="SaaS, Analytics, HRTech" />
+            </label>
+            <label class="full-span">
+              Strengths
+              <input name="strengths" placeholder="API development, dashboard UX" />
+            </label>
+            <button class="primary-button full-span" type="submit">Save employee</button>
+          </form>
+        </section>
+
+        <section class="view" id="resumeUploadView" aria-labelledby="resumeUploadTitle">
+          <div class="section-heading">
+            <div>
+              <h2 id="resumeUploadTitle">Upload resume</h2>
+              <p>Upload a PDF or text resume and include the fields needed to create the employee record.</p>
+            </div>
+          </div>
+
+          <form class="panel form-grid wide-form" id="resumeForm">
+            <label>
+              Employee ID
+              <input name="employee_id" placeholder="Optional" />
+            </label>
+            <label>
+              Name
+              <input name="name" required />
+            </label>
+            <label>
+              Role
+              <input name="role" required />
+            </label>
+            <label>
+              Team
+              <input name="team" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" />
+            </label>
+            <label>
+              Manager ID
+              <input name="manager_id" />
+            </label>
+            <label>
+              Weekly capacity
+              <input name="weekly_capacity_hours" type="number" min="1" value="40" />
+            </label>
+            <label>
+              Current assigned hours
+              <input name="current_assigned_hours" type="number" min="0" value="0" />
+            </label>
+            <label class="full-span">
+              Manual skills fallback
+              <input name="manual_skills" placeholder="Python, Vertex AI, BigQuery" />
+            </label>
+            <label class="full-span file-input">
+              Resume file
+              <input name="resume" type="file" accept=".pdf,.txt,.doc,.docx" required />
+            </label>
+            <button class="primary-button full-span" type="submit">Upload and create employee</button>
+          </form>
+        </section>
+
+        <section class="view" id="employeesView" aria-labelledby="employeesTitle">
+          <div class="section-heading">
+            <div>
+              <h2 id="employeesTitle">Employees and availability</h2>
+              <p>Availability reflects current hours, active commitments, deadline windows, and burnout risk.</p>
+            </div>
+            <button class="secondary-button" id="refreshEmployeesButton" type="button">Refresh employees</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>Team</th>
+                  <th>Skills</th>
+                  <th>Capacity</th>
+                  <th>Committed</th>
+                  <th>Available</th>
+                  <th>Capacity index</th>
+                  <th>Risk</th>
+                </tr>
+              </thead>
+              <tbody id="employeeTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <aside class="toast" id="toast" role="status" aria-live="polite"></aside>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+networkx
+google-cloud-bigquery
+google-cloud-storage
+google-cloud-documentai
+google-cloud-aiplatform
+python-multipart

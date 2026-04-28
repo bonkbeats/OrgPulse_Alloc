@@ -1,0 +1,6 @@
+pandas
+networkx
+ortools
+google-cloud-bigquery
+google-cloud-documentai
+google-cloud-aiplatform

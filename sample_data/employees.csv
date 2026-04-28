@@ -1,0 +1,6 @@
+employee_id,name,role,team,weekly_capacity_hours,current_assigned_hours
+E001,Priya,Flutter Developer,Product,40,22
+E002,Arjun,Data Engineer,Analytics,40,30
+E003,Meera,ML Engineer,AI,40,28
+E004,Rohan,Backend Engineer,Platform,40,35
+E005,Aisha,Product Manager,Product,40,38
